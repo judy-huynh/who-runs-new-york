@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Runs New York</title>
+<meta name="description" content="Every agency under the Mayor of New York City in 2026, sized by the people who work there, with where each one sits and what it builds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="tool.css?v=1">
+<style>
+body{margin:0;background:#F5F2E8}
+.wrny-head{max-width:1440px;margin:0 auto;padding:28px max(16px, env(safe-area-inset-right, 0px)) 18px max(16px, env(safe-area-inset-left, 0px));font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;color:#201E1A}
+.wrny-head h1{font-weight:800;letter-spacing:-.035em;font-size:clamp(40px,6vw,76px);line-height:.95;margin:0;text-wrap:balance}
+.wrny-head h1 em{font-style:normal;color:#FF3E96}
+.wrny-head p{max-width:62ch;color:#6B665C;margin:14px 0 0;font-size:18px}
+.wrny-head a{color:#2B5FC9}
+</style>
+</head>
+<body>
+<header class="wrny-head">
+  <h1>Who Runs <em>New York</em></h1>
+  <p>Every agency under the Mayor of New York City in 2026, sized by the people who work there, with where each one sits and what it builds. By <a href="https://judyhuynh.ca">Judy Huynh</a>.</p>
+</header>
+<div class="wrny" data-src="data.json">
+<div class="wrny-in">
+<div class="notes" id="wrny-notes"></div>
+<div class="stage">
+  <div style="min-width:0">
+    <p class="how">Hover to preview on the map · click to pin · click a deputy mayor to see everything they oversee</p>
+    <div class="scroll"><svg id="wrny-flow" role="img" aria-label="Flow chart of NYC city workers from the Mayor to deputy mayors to agencies"></svg></div>
+    <div class="outer">
+      <h3>Outside the Mayor's Control</h3>
+      <p class="note">Dashed means the mayor does not run it. Some are elected on their own, some are state or regional, some are public corporations a deputy mayor only liaises with.</p>
+      <div class="ogrid" id="wrny-outer"></div>
+    </div>
+  </div>
+  <aside class="panel">
+    <div class="mapbox">
+      <div class="maptools" role="group" aria-label="Map view">
+        <button type="button" class="seg" data-z="0" aria-pressed="true">Five Boroughs</button>
+        <button type="button" class="seg" data-z="1" aria-pressed="false">Around City Hall</button>
+      </div>
+      <svg id="wrny-city" role="img" aria-label="Map of the five boroughs with agency headquarters and capital projects"></svg>
+      <p class="mapnote" id="wrny-mapnote"></p>
+      <div class="legend"><span><i style="background:var(--blue)"></i>HQ</span><span><i style="background:var(--ink);opacity:.4;border-radius:50%"></i>Project</span><span><i style="background:var(--pink);border-radius:50%"></i>Selected</span></div>
+    </div>
+    <div class="card" id="wrny-card" aria-live="polite"></div>
+  </aside>
+</div>
+<p class="foot">Sources: Executive Order 23 (8 Sept 2026) for who reports to whom · Citywide Payroll FY2025, full-time active only (the FY2026 file has no agency names) · DCAS Green Book for addresses · DCP Capital Projects Database, FY2026 Adopted plan, only projects with a location are mapped · mission lines are drafts, to be checked against each agency.</p>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="tool.js?v=1"></script>
+</body>
+</html>

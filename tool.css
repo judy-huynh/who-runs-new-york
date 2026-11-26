@@ -1,0 +1,77 @@
+/* Who Runs New York. judyhuynh.ca RISO newsprint, light only. Everything is scoped to .wrny so it can sit inside a WordPress post. */
+.wrny{
+  --paper:#F5F2E8; --paper-2:#E9E5D8; --ink:#201E1A; --ink-soft:#6B665C;
+  --pink:#FF3E96; --blue:#2B5FC9; --rule:#D6D1C2;
+  --display:var(--wp--preset--font-family--bricolage, "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif);
+  --mono:var(--wp--preset--font-family--mono, "DM Mono", ui-monospace, Menlo, monospace);
+  color-scheme:light;
+  background:var(--paper);color:var(--ink);font-family:var(--display);font-optical-sizing:auto;font-size:17px;line-height:1.5;
+}
+.wrny *{box-sizing:border-box}
+.wrny-in{max-width:1440px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:8px 24px}
+/* full-bleed inside a narrow blog column; --wrny-vw is set by tool.js so a scrollbar never causes sideways scroll */
+.wrny-bleed{width:var(--wrny-vw,100vw);max-width:none!important;margin-left:calc(50% - var(--wrny-vw,100vw) / 2)!important;margin-right:0!important}
+.wrny .chip{font-family:var(--mono);font-size:16px;letter-spacing:.08em;text-transform:uppercase;background:var(--pink);color:var(--ink);padding:2px 8px;display:inline-block}
+.wrny .chip.blue{background:var(--blue);color:var(--paper)}
+.wrny .chip.ghost{background:transparent;border:1.5px dashed var(--ink-soft);color:var(--ink-soft)}
+.wrny button:focus-visible,.wrny .row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrny .note{font-family:var(--mono);font-size:16px;line-height:1.6;color:var(--blue);border-left:2px solid var(--blue);padding-left:12px;max-width:44ch;margin:0}
+.wrny .notes{display:flex;gap:18px 32px;flex-wrap:wrap;margin:0 0 22px;padding-top:18px;border-top:2px solid var(--ink)}
+.wrny .how{font:400 16px var(--mono);color:var(--ink-soft);margin:0 0 10px}
+.wrny .stage{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:start}
+.wrny .scroll{overflow-x:auto}
+.wrny svg{max-width:none}
+.wrny svg text{font-family:var(--display);fill:var(--ink)}
+.wrny svg .mono{font-family:var(--mono)}
+/* Flow chart */
+.wrny .band{fill:var(--pink);opacity:.32;mix-blend-mode:multiply;transition:opacity .15s}
+.wrny .band.dim{opacity:.07}.wrny .band.hot{opacity:.75}.wrny .band.sel{opacity:.9}.wrny .band.path{opacity:.55}
+.wrny .nodebar{fill:var(--ink)}
+.wrny .offtick{fill:none;stroke:var(--ink-soft);stroke-dasharray:3 3;stroke-width:1.5}
+.wrny .row{cursor:pointer}
+.wrny .row:hover text.lbl,.wrny .row.sel text.lbl{fill:var(--blue)}
+.wrny .row.sel text.lbl{font-weight:800}
+.wrny .leadlbl{font-weight:800;font-size:18px}
+.wrny .num{font-family:var(--mono);font-size:16px;fill:var(--ink-soft)}
+.wrny .pin{font-family:var(--mono);font-size:16px;fill:var(--blue)}
+.wrny .outer{margin-top:34px;border-top:2px dashed var(--ink-soft);padding-top:18px}
+.wrny .outer h3,.wrny .card h3{font:800 24px/1.1 var(--display);letter-spacing:-.02em;margin:0 0 6px;color:var(--ink)}
+.wrny .ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:14px}
+.wrny .ogroup h4{font:500 16px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;color:var(--ink-soft)}
+.wrny .obtn{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;font:400 17px var(--display);background:var(--paper);border:1.5px dashed var(--ink-soft);border-radius:0;padding:8px 10px;margin:0 0 6px;cursor:pointer;color:var(--ink);text-transform:none;letter-spacing:0}
+.wrny .obtn:hover,.wrny .obtn.sel{border-style:solid;border-color:var(--blue)}
+.wrny .obtn span{font-family:var(--mono);font-size:16px;color:var(--ink-soft);white-space:nowrap}
+/* Right panel: map on top, card under it, both stay in view while the flow chart scrolls */
+.wrny .panel{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 12px);max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:12px}
+.wrny .mapbox{flex:none;background:var(--paper-2);padding:10px 10px 8px;border-top:6px solid var(--ink)}
+.wrny .maptools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wrny .seg{font:500 16px var(--mono);background:var(--paper);border:1.5px solid var(--ink);border-radius:0;color:var(--ink);padding:4px 10px;margin:0;cursor:pointer;text-transform:none;letter-spacing:0}
+.wrny .seg[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.wrny #wrny-city{display:block;width:100%;height:auto;max-height:38vh;margin-top:8px}
+.wrny .mapnote{font:400 16px var(--mono);color:var(--ink-soft);margin:6px 0 0;min-height:1.6em}
+.wrny .legend{display:flex;gap:4px 14px;flex-wrap:wrap;font:400 16px var(--mono);color:var(--ink-soft);margin:4px 0 0}
+.wrny .legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.wrny .boro{fill:var(--paper);stroke:var(--ink-soft);stroke-width:.8;vector-effect:non-scaling-stroke}
+.wrny .pt{fill:var(--ink);opacity:.28}
+.wrny .pt.on{fill:var(--pink);opacity:.95}
+.wrny .pt.off{opacity:.08}
+.wrny .hq{fill:var(--blue);stroke:var(--paper);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+.wrny .hq.outerhq{fill:var(--paper);stroke:var(--blue);stroke-width:1.5;stroke-dasharray:3 2}
+.wrny .hq.on{fill:var(--pink);stroke:var(--ink);stroke-width:2;stroke-dasharray:none}
+.wrny .ring{fill:none;stroke:var(--blue);stroke-dasharray:4 4;stroke-width:1.5;vector-effect:non-scaling-stroke;transition:opacity .3s}
+.wrny .hqlbl{font-weight:600;paint-order:stroke;stroke:var(--paper-2);stroke-width:4px;pointer-events:none}
+.wrny .hqlbl.selbl{font-weight:800}
+.wrny .card{flex:1 1 auto;min-height:0;overflow:auto;background:var(--paper-2);padding:18px 20px;border-top:6px solid var(--pink)}
+.wrny .card .crumb{font:400 16px var(--mono);color:var(--ink-soft);margin-bottom:10px}
+.wrny .card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:14px 0 0}
+.wrny .card dt{font:500 16px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+.wrny .card dd{margin:0;font-variant-numeric:tabular-nums}
+.wrny .card .mission{margin:10px 0 0}
+.wrny .card .src{font:400 16px var(--mono);color:var(--ink-soft);margin:14px 0 0}
+.wrny .foot{margin:40px 0 0;font:400 16px var(--mono);color:var(--ink-soft);max-width:90ch}
+@media (max-width:1060px){
+  .wrny .stage{grid-template-columns:1fr}
+  .wrny .panel{position:static;max-height:none;order:-1}
+  .wrny #wrny-city{max-height:none}
+}
+@media (prefers-reduced-motion:reduce){.wrny *{transition:none!important}}
